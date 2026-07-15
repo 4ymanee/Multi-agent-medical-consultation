@@ -1,0 +1,42 @@
+{
+  "toux": {
+    "description": "Irritation des voies respiratoires",
+    "red_flags": ["toux avec sang", "dyspnée sévère"],
+    "recommandations": ["repos", "hydratation", "consultation si > 7 jours"]
+  },
+  "fièvre": {
+    "description": "Élévation anormale de la température corporelle",
+    "red_flags": ["température > 40°C", "raideur de la nuque", "confusion"],
+    "recommandations": ["paracétamol", "hydratation", "consultation si > 3 jours"]
+  },
+  "céphalée": {
+    "description": "Douleur au niveau de la tête",
+    "red_flags": ["début brutal (coup de tonnerre)", "troubles neurologiques", "fièvre associée"],
+    "recommandations": ["repos dans l'obscurité", "paracétamol", "hydratation"]
+  },
+  "douleur thoracique": {
+    "description": "Sensation douloureuse dans la poitrine",
+    "red_flags": ["irradiation bras gauche/mâchoire", "sensation d'écrasement", "essoufflement", "sueurs"],
+    "recommandations": ["consultation urgente / appel 15 si facteurs de risque ou red flags"]
+  },
+  "fatigue": {
+    "description": "Sensation d'épuisement physique ou mental",
+    "red_flags": ["perte de poids inexpliquée", "pâleur extrême", "signes hémorragiques"],
+    "recommandations": ["sommeil régulier", "alimentation équilibrée", "bilan sanguin si persistance"]
+  },
+  "vertiges": {
+    "description": "Sensation de mouvement de l'environnement ou de soi-même",
+    "red_flags": ["perte d'audition unilatérale soudaine", "troubles de la parole", "faiblesse d'un membre"],
+    "recommandations": ["éviter les mouvements brusques", "hydratation", "consultation si récurrent"]
+  },
+  "nausées": {
+    "description": "Envie de vomir",
+    "red_flags": ["incapacité de boire depuis 24h", "sang dans les vomissements", "douleur abdominale aiguë"],
+    "recommandations": ["petites gorgées d'eau", "alimentation légère", "repos"]
+  },
+  "douleur abdominale": {
+    "description": "Douleur dans la région du ventre",
+    "red_flags": ["douleur aiguë fosse iliaque droite", "ventre de bois", "arrêt des gaz/matières"],
+    "recommandations": ["antispasmodiques légers", "consultation si douleur insupportable ou accompagnée de fièvre"]
+  }
+}
