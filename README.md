@@ -1,47 +1,75 @@
-# MEDICAL MULTI-AGENT SYSTEM
+# Medical Multi-Agent Consultation
 
-Ce projet est un système d'orientation clinique préliminaire utilisant LangGraph, FastAPI, MCP et React.
+Application d'orientation clinique preliminaire basee sur un workflow multi-agents avec LangGraph.
 
+## Stack
+- Backend API: FastAPI + LangGraph
+- Frontend: React + TypeScript + Vite
+- Outils cliniques: MCP server (base locale des symptomes)
 
-## 🚀 Installation & Démarrage
-
-### 1. Pré-requis
+## Prerequis
 - Python 3.10+
 - Node.js 18+
-- Clé API OpenAI (`OPENAI_API_KEY`)
+- Une cle API OpenAI valide
 
-### 2. Configuration
-Copiez le `.env.example` en `.env` dans le dossier racine ou `backend/` et ajoutez votre clé API.
+## Configuration
+Creer un fichier `.env` a la racine du projet avec au minimum:
 
-### 3. Lancement sans Docker
+```env
+OPENAI_API_KEY=your_openai_api_key
+```
 
-**Backend (FastAPI)**
+Le backend charge automatiquement ce fichier via `python-dotenv`.
+
+## Demarrage rapide (local)
+
+Ouvrir 3 terminaux depuis la racine du projet.
+
+### 1. Backend (FastAPI)
 ```bash
 cd backend
 pip install -r requirements.txt
 uvicorn app.api:app --reload --port 8000
 ```
 
-**Frontend (React)**
+API disponible sur: `http://localhost:8000`
+
+### 2. Frontend (React)
 ```bash
 cd frontend
 npm install
-npm install react-markdown
 npm run dev
 ```
 
-## 🧪 Scénarios de Test
+Frontend disponible sur: `http://localhost:5173`
 
-Voici 3 cas pour tester le workflow du système :
+### 3. MCP Server (optionnel mais recommande)
+```bash
+cd mcp_server
+python server.py
+```
 
-**Cas 1 — Syndrome respiratoire simple**
-- Cas initial : *"Je tousse depuis 3 jours avec un léger mal de gorge."*
-- Vérifier : 5 questions posées, recommandation repos/hydratation, revue médecin, rapport final rassurant.
+## Structure du projet
+```text
+backend/      # API FastAPI + graphe LangGraph + nodes/agents
+frontend/     # Application React (workflow patient -> medecin -> rapport)
+mcp_server/   # Serveur MCP + base des symptomes
+```
 
-**Cas 2 — Cas avec red flags**
-- Cas initial : *"J'ai une forte douleur thoracique irradiant dans le bras gauche depuis 1h."*
-- Vérifier : questions adaptées, interim_care avec "consultation urgente", alerte médecin.
+## Scenarios de test
 
-**Cas 3 — Cas bénin**
-- Cas initial : *"J'ai un léger rhume depuis hier, nez qui coule, pas de fièvre."*
-- Vérifier : synthèse bénigne, recommandation repos, rapport rassurant.
+### Cas 1 - Syndrome respiratoire simple
+- Cas initial: "Je tousse depuis 3 jours avec un leger mal de gorge."
+- Attendu: questions de clarification, recommandation repos/hydratation, rapport final rassurant.
+
+### Cas 2 - Cas avec red flags
+- Cas initial: "J'ai une forte douleur thoracique irradiant dans le bras gauche depuis 1h."
+- Attendu: triage prudent, recommendation urgente, escalade medecin.
+
+### Cas 3 - Cas benin
+- Cas initial: "J'ai un leger rhume depuis hier, nez qui coule, pas de fievre."
+- Attendu: synthese benigne, conseils standards, rapport final simple.
+
+## Securite
+- Le fichier `.env` est ignore par Git.
+- Ne jamais committer de cles API ni de secrets.
